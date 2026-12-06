@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c32">
+  <meta name="description" content="Portal Aplikasi Administrasi">
+  <title>Portal Aplikasi</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172554;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #101c32, #1e3a5f);
+      color: white;
+      padding: 35px 22px 55px;
+      border-radius: 0 0 28px 28px;
+    }
+
+    .header-inner, main {
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: #2563eb;
+      border-radius: 15px;
+      font-size: 25px;
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      letter-spacing: .5px;
+    }
+
+    .brand p {
+      color: #bfdbfe;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .welcome {
+      margin-top: 42px;
+    }
+
+    .welcome h2 {
+      font-size: 27px;
+      margin-bottom: 9px;
+    }
+
+    .welcome p {
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    main {
+      padding: 27px 20px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      margin-bottom: 17px;
+    }
+
+    .app-list {
+      display: grid;
+      gap: 15px;
+    }
+
+    .app-card {
+      background: white;
+      border-radius: 18px;
+      padding: 19px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 15px rgba(15,23,42,.05);
+      border: 1px solid #e5eaf1;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .app-card:active {
+      transform: scale(.98);
+    }
+
+    .app-icon {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      font-size: 27px;
+    }
+
+    .green { background: #dcfce7; }
+    .blue { background: #dbeafe; }
+    .purple { background: #f3e8ff; }
+
+    .app-info {
+      flex: 1;
+    }
+
+    .app-info h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .app-info p {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .arrow {
+      color: #94a3b8;
+      font-size: 23px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      color: #94a3b8;
+      font-size: 11px;
+    }
+
+    @media (min-width: 600px) {
+      header { padding-top: 45px; }
+      .app-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 9px 24px rgba(15,23,42,.09);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">▦</div>
+      <div>
+        <h1>PORTAL APLIKASI</h1>
+        <p>Pusat layanan administrasi digital</p>
+      </div>
+    </div>
+
+    <div class="welcome">
+      <h2>Selamat Datang!</h2>
+      <p>Pilih aplikasi yang ingin Anda buka.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <h2 class="section-title">Daftar Aplikasi</h2>
+
+  <div class="app-list">
+
+    <a class="app-card" href="#" onclick="bukaAplikasi('infaq'); return false;">
+      <div class="app-icon green">💰</div>
+      <div class="app-info">
+        <h3>Infaq Madin</h3>
+        <p>Administrasi pembayaran infaq santri</p>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="app-card" href="#" onclick="bukaAplikasi('tabungan'); return false;">
+      <div class="app-icon blue">🐷</div>
+      <div class="app-info">
+        <h3>Tabungan Kelas 6</h3>
+        <p>Pengelolaan tabungan murid kelas 6</p>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="app-card" href="#" onclick="bukaAplikasi('rapor'); return false;">
+      <div class="app-icon purple">🎓</div>
+      <div class="app-info">
+        <h3>Rapor Madin</h3>
+        <p>Pengelolaan dan pencetakan rapor santri</p>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  PORTAL APLIKASI • VERSI 1.0
+</footer>
+
+<script>
+  const aplikasi = {
+    infaq: "",
+    tabungan: "",
+    rapor: ""
+  };
+
+  function bukaAplikasi(nama) {
+    const url = aplikasi[nama];
+
+    if (!url) {
+      alert("Alamat aplikasi belum diatur.");
+      return;
+    }
+
+    window.location.href = url;
+  }
+
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js")
+        .catch(error => console.error("SW:", error));
+    });
+  }
+</script>
+
+</body>
+</html>
