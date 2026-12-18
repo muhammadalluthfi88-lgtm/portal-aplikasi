@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -12,11 +11,7 @@
   <link rel="icon" href="icons/icon-192.png">
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: Arial, sans-serif;
@@ -32,123 +27,74 @@
       border-radius: 0 0 28px 28px;
     }
 
-    .header-inner, main {
-      max-width: 650px;
-      margin: auto;
-    }
+    .header-inner, main { max-width: 650px; margin: auto; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
+    .brand { display: flex; align-items: center; gap: 13px; }
 
     .brand-icon {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      background: #2563eb;
-      border-radius: 15px;
-      font-size: 25px;
+      width: 48px; height: 48px; display: grid; place-items: center;
+      background: #2563eb; border-radius: 15px; font-size: 25px;
     }
 
-    .brand h1 {
-      font-size: 20px;
-      letter-spacing: .5px;
+    .brand h1 { font-size: 20px; letter-spacing: .5px; }
+    .brand p { color: #bfdbfe; font-size: 12px; margin-top: 5px; }
+
+    .welcome { margin-top: 42px; }
+    .welcome h2 { font-size: 27px; margin-bottom: 9px; }
+    .welcome p { color: #cbd5e1; font-size: 14px; }
+
+    main { padding: 27px 20px; }
+
+    .section { margin-bottom: 28px; }
+
+    .section-heading {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .brand p {
-      color: #bfdbfe;
-      font-size: 12px;
-      margin-top: 5px;
+    .section-mark {
+      width: 4px; height: 27px; border-radius: 5px;
+      background: #2563eb; flex-shrink: 0;
     }
 
-    .welcome {
-      margin-top: 42px;
+    .section-heading h2 { font-size: 17px; }
+    .section-heading p {
+      color: #64748b; font-size: 11px; margin-top: 4px;
     }
 
-    .welcome h2 {
-      font-size: 27px;
-      margin-bottom: 9px;
-    }
-
-    .welcome p {
-      color: #cbd5e1;
-      font-size: 14px;
-    }
-
-    main {
-      padding: 27px 20px;
-    }
-
-    .section-title {
-      font-size: 18px;
-      margin-bottom: 17px;
-    }
-
-    .app-list {
-      display: grid;
-      gap: 15px;
-    }
+    .app-list { display: grid; gap: 13px; }
 
     .app-card {
-      background: white;
-      border-radius: 18px;
-      padding: 19px;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      text-decoration: none;
-      color: inherit;
+      background: white; border-radius: 18px; padding: 17px;
+      display: flex; align-items: center; gap: 14px;
+      text-decoration: none; color: inherit;
       box-shadow: 0 4px 15px rgba(15,23,42,.05);
       border: 1px solid #e5eaf1;
       transition: transform .2s, box-shadow .2s;
+      cursor: pointer;
     }
 
-    .app-card:active {
-      transform: scale(.98);
-    }
+    .app-card:active { transform: scale(.985); }
 
     .app-icon {
-      width: 54px;
-      height: 54px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      border-radius: 16px;
-      font-size: 27px;
+      width: 52px; height: 52px; flex-shrink: 0;
+      display: grid; place-items: center;
+      border-radius: 15px; font-size: 26px;
     }
 
     .green { background: #dcfce7; }
     .blue { background: #dbeafe; }
     .purple { background: #f3e8ff; }
+    .orange { background: #ffedd5; }
 
-    .app-info {
-      flex: 1;
-    }
-
-    .app-info h3 {
-      font-size: 16px;
-      margin-bottom: 6px;
-    }
-
-    .app-info p {
-      font-size: 12px;
-      color: #64748b;
-      line-height: 1.5;
-    }
-
-    .arrow {
-      color: #94a3b8;
-      font-size: 23px;
-    }
+    .app-info { flex: 1; min-width: 0; }
+    .app-info h3 { font-size: 15px; margin-bottom: 5px; }
+    .app-info p { font-size: 12px; color: #64748b; line-height: 1.5; }
+    .arrow { color: #94a3b8; font-size: 23px; }
 
     footer {
-      text-align: center;
-      padding: 30px 15px;
-      color: #94a3b8;
-      font-size: 11px;
+      text-align: center; padding: 22px 15px 30px;
+      color: #94a3b8; font-size: 11px;
     }
 
     @media (min-width: 600px) {
@@ -162,88 +108,114 @@
 </head>
 
 <body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">▦</div>
+        <div>
+          <h1>PORTAL APLIKASI</h1>
+          <p>Pusat layanan administrasi digital</p>
+        </div>
+      </div>
 
-<header>
-  <div class="header-inner">
-    <div class="brand">
-      <div class="brand-icon">▦</div>
-      <div>
-        <h1>PORTAL APLIKASI</h1>
-        <p>Pusat layanan administrasi digital</p>
+      <div class="welcome">
+        <h2>Selamat Datang!</h2>
+        <p>Pilih kelompok akses dan aplikasi yang ingin Anda buka.</p>
       </div>
     </div>
+  </header>
 
-    <div class="welcome">
-      <h2>Selamat Datang!</h2>
-      <p>Pilih aplikasi yang ingin Anda buka.</p>
-    </div>
-  </div>
-</header>
-
-<main>
-  <h2 class="section-title">Daftar Aplikasi</h2>
-
-  <div class="app-list">
-
-    <a class="app-card" href="#" onclick="bukaAplikasi('infaq'); return false;">
-      <div class="app-icon green">💰</div>
-      <div class="app-info">
-        <h3>Infaq Madin</h3>
-        <p>Administrasi pembayaran infaq santri</p>
+  <main>
+    <section class="section">
+      <div class="section-heading">
+        <span class="section-mark"></span>
+        <div>
+          <h2>AKSES UMUM</h2>
+          <p>Aplikasi yang dapat digunakan secara umum</p>
+        </div>
       </div>
-      <span class="arrow">›</span>
-    </a>
 
-    <a class="app-card" href="#" onclick="bukaAplikasi('rapor'); return false;">
-      <div class="app-icon purple">🎓</div>
-      <div class="app-info">
-        <h3>Rapor Madin</h3>
-        <p>Pengelolaan dan pencetakan rapor santri</p>
+      <div class="app-list">
+        <a class="app-card" href="#" onclick="bukaAplikasi('rapor'); return false;">
+          <div class="app-icon purple">🎓</div>
+          <div class="app-info">
+            <h3>e-Rapor Madin</h3>
+            <p>Pengelolaan nilai, administrasi, dan pencetakan rapor santri</p>
+          </div>
+          <span class="arrow">›</span>
+        </a>
       </div>
-      <span class="arrow">›</span>
-    </a>
+    </section>
 
-    <a class="app-card" href="#" onclick="bukaAplikasi('tabungan'); return false;">
-      <div class="app-icon blue">🪙</div>
-      <div class="app-info">
-        <h3>Tabungan</h3>
-        <p>Pengelolaan Tabungan</p>
+    <section class="section">
+      <div class="section-heading">
+        <span class="section-mark" style="background:#16a34a"></span>
+        <div>
+          <h2>AKSES KHUSUS</h2>
+          <p>Aplikasi administrasi internal dan pengelolaan data</p>
+        </div>
       </div>
-      <span class="arrow">›</span>
-    </a>
 
-  </div>
-</main>
+      <div class="app-list">
+        <a class="app-card" href="#" onclick="bukaAplikasi('infaq'); return false;">
+          <div class="app-icon green">💰</div>
+          <div class="app-info">
+            <h3>Infaq Madin</h3>
+            <p>Administrasi pembayaran infaq santri</p>
+          </div>
+          <span class="arrow">›</span>
+        </a>
 
-<footer>
-  PORTAL APLIKASI • VERSI 1.0
-</footer>
+        <a class="app-card" href="#" onclick="bukaAplikasi('tabungan'); return false;">
+          <div class="app-icon blue">🪙</div>
+          <div class="app-info">
+            <h3>Tabungan</h3>
+            <p>Pengelolaan saldo dan transaksi tabungan santri</p>
+          </div>
+          <span class="arrow">›</span>
+        </a>
 
-<script>
-  const aplikasi = {
-    infaq: "https://script.google.com/a/macros/guru.sd.belajar.id/s/AKfycbxJDT132-oGXJrqgzEyxHU2T3KHuWTYLcKSbamrKW-irbO1BQF8qDmSfzJd6p9A6_9k_A/exec",
-    tabungan: "",
-    rapor: "https://script.google.com/macros/s/AKfycbyYIh1Xpr3MC1wvIcpej2dtZjjgksviCu2CzYl4jzr958U3x93Rc-lNQyp1J3UwSrN92A/exec"
-  };
+        <a class="app-card" href="#" onclick="bukaAplikasi('absensi'); return false;">
+          <div class="app-icon orange">📋</div>
+          <div class="app-info">
+            <h3>Pengelolaan Absensi</h3>
+            <p>Administrasi kehadiran dan rekap absensi santri</p>
+          </div>
+          <span class="arrow">›</span>
+        </a>
+      </div>
+    </section>
+  </main>
 
-  function bukaAplikasi(nama) {
-    const url = aplikasi[nama];
+  <footer>
+    PORTAL APLIKASI • VERSI 1.1
+  </footer>
 
-    if (!url) {
-      alert("Alamat aplikasi belum diatur.");
-      return;
+  <script>
+    const aplikasi = {
+      infaq: "https://script.google.com/a/macros/guru.sd.belajar.id/s/AKfycbxJDT132-oGXJrqgzEyxHU2T3KHuWTYLcKSbamrKW-irbO1BQF8qDmSfzJd6p9A6_9k_A/exec",
+      rapor: "https://script.google.com/macros/s/AKfycbyYIh1Xpr3MC1wvIcpej2dtZjjgksviCu2CzYl4jzr958U3x93Rc-lNQyp1J3UwSrN92A/exec",
+      tabungan: "",
+      absensi: ""
+    };
+
+    function bukaAplikasi(nama) {
+      const url = aplikasi[nama];
+
+      if (!url) {
+        alert("Alamat aplikasi belum diatur. Silakan hubungi administrator.");
+        return;
+      }
+
+      window.location.href = url;
     }
 
-    window.location.href = url;
-  }
-
-  if ("serviceWorker" in navigator && location.protocol === "https:") {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js")
-        .catch(error => console.error("SW:", error));
-    });
-  }
-</script>
-
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .catch(error => console.error("SW:", error));
+      });
+    }
+  </script>
 </body>
 </html>
